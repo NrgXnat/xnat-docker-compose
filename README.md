@@ -52,7 +52,7 @@ $ cp default.env .env
 
 3. Configurations: The default configuration is sufficient to run the deployment. To change it:
 
-    - **.env**: `XNAT_IMAGE` and `XNAT_VERSION` choose the published XNAT image. To run XNAT 1.9, set `XNAT_IMAGE=ghcr.io/nrgxnat/xnat-web` and `XNAT_VERSION=1.9.3.9`. See [Environment variables](#markdown-header-environment-variables) for the rest.
+    - **.env**: `XNAT_IMAGE` and `XNAT_VERSION` choose the published XNAT image. To run XNAT 1.9, set `XNAT_IMAGE=ghcr.io/nrgxnat/xnat-web` and `XNAT_VERSION=1.9.3.10`. See [Environment variables](#markdown-header-environment-variables) for the rest.
     - **docker-compose.yml**: How the different containers are deployed. To change the arguments sent to Tomcat on startup, edit the `CATALINA_OPTS` environment variable (under `x-xnat-node → environment`).
     - **xnat/xnat-start.sh**: Writes XNAT's configuration files from the environment each time the XNAT container starts, then starts XNAT.
 
@@ -106,7 +106,7 @@ $ cp default.env .env
 
 Earlier versions of this project built an XNAT image from a WAR and ran it as `root`. Check these changes before you switch an existing deployment to the published images:
 
-- The default XNAT version is now 1.10.2.1. Upgrading from XNAT 1.9 changes the database and can't be undone. Back up the database first (`docker compose exec -T xnat-db pg_dump -U xnat xnat > xnat-backup.sql`) and check that each plugin has a build for XNAT 1.10. To stay on XNAT 1.9, set `XNAT_IMAGE=ghcr.io/nrgxnat/xnat-web` and `XNAT_VERSION=1.9.3.9`.
+- The default XNAT version is now 1.10.3. Upgrading from XNAT 1.9 changes the database and can't be undone. Back up the database first (`docker compose exec -T xnat-db pg_dump -U xnat xnat > xnat-backup.sql`) and check that each plugin has a build for XNAT 1.10. To stay on XNAT 1.9, set `XNAT_IMAGE=ghcr.io/nrgxnat/xnat-web` and `XNAT_VERSION=1.9.3.10`.
 - XNAT 1.8 and earlier aren't supported. There are no published images for them.
 - XNAT is served at `http://localhost`. If you set `TOMCAT_XNAT_FOLDER` to serve it under a path such as `/xnat`, update the Site URL (Administer > Site Administration) and any links or scripts that use the old path.
 - `xnat/Dockerfile` and `xnat/make-xnat-config.sh` are gone. Move any changes you made to them into `xnat/xnat-start.sh` or `docker-compose.yml`, or run your own WAR as described in [Use your own XNAT build or plugins](#markdown-header-use-your-own-xnat-build-or-plugins).
@@ -257,7 +257,7 @@ These variables directly set options for XNAT itself. `XNAT_EMAIL` and the `XNAT
 Variable | Description | Default value
 -------- | ----------- | -------------
 XNAT\_IMAGE | The published XNAT image to run. Use `ghcr.io/nrgxnat/xnat-web` for XNAT 1.9. | `ghcr.io/nrgxnat/xnat`
-XNAT\_VERSION | The tag of the XNAT image, which is the XNAT version. | `1.10.2.1`
+XNAT\_VERSION | The tag of the XNAT image, which is the XNAT version. | `1.10.3`
 XNAT\_UID | The uid XNAT runs as, in the image's group (1000). On Linux, set it to your own uid (`id -u`) so XNAT can write the directories mounted from this folder. | `1000`
 DOCKER\_GID | The group that owns the Docker socket on the host, added to the XNAT user so the container service can use the socket. `0` on Docker Desktop; on Linux, the output of `stat -c %g /var/run/docker.sock`. | `0`
 XNAT\_MIN\_HEAP | Indicates the minimum heap size for the Java virtual machine. | `256m`
